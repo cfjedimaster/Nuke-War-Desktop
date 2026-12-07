@@ -1,0 +1,26 @@
+WOPR — GLOBAL THERMONUCLEAR WAR (macOS Install Note)
+====================================================
+
+This app is free, open-source, and ad-hoc signed—it is NOT notarized with a
+paid Apple Developer account ($99/year). Because of that, macOS Gatekeeper will
+block it on first launch with a message like:
+
+  "Apple could not verify 'WOPR — GLOBAL THERMONUCLEAR WAR.app' is free of
+   malware..." or "...is damaged and can't be opened."
+
+HOW TO OPEN IT:
+
+1. Drag "WOPR — GLOBAL THERMONUCLEAR WAR.app" into your Applications folder.
+
+2. Easiest method (Terminal — removes the download quarantine flag):
+   Open Terminal and run:
+
+     xattr -cr "/Applications/WOPR — GLOBAL THERMONUCLEAR WAR.app"
+
+   Then open the app normally from Applications.
+
+3. Alternative method (System Settings):
+   - Try opening the app once and click "Done" on the macOS warning dialog.
+   - Open System Settings -> Privacy & Security.
+   - Scroll down to the Security section and click "Open Anyway".
+   - Authenticate when prompted and launch the app.

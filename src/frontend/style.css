@@ -1,0 +1,384 @@
+:root,
+html[data-theme="norad"] {
+  --bg: #020810;
+  --panel-bg: #030c16;
+  --hot: #e2feff;
+  --primary: #5ceeff;
+  --mid: #2ca9c4;
+  --dim: #165264;
+  --ghost: #0b2a36;
+  --glow: rgba(92, 238, 255, 0.45);
+  --glow-strong: rgba(92, 238, 255, 0.72);
+}
+
+html[data-theme="green"] {
+  --bg: #020b05;
+  --panel-bg: #031208;
+  --hot: #e4ffeb;
+  --primary: #4dff7d;
+  --mid: #24a84c;
+  --dim: #125426;
+  --ghost: #082913;
+  --glow: rgba(77, 255, 125, 0.42);
+  --glow-strong: rgba(77, 255, 125, 0.68);
+}
+
+html[data-theme="amber"] {
+  --bg: #0d0702;
+  --panel-bg: #140b03;
+  --hot: #fff2d6;
+  --primary: #ffba3b;
+  --mid: #b87a1a;
+  --dim: #5e3b0a;
+  --ghost: #2e1c04;
+  --glow: rgba(255, 186, 59, 0.42);
+  --glow-strong: rgba(255, 186, 59, 0.68);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--primary);
+  font-family: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.crt-shell {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg);
+  padding: 10px 12px;
+  gap: 8px;
+}
+
+/* Header Strip */
+.hud-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 12px;
+  border: 1px solid var(--dim);
+  background: var(--panel-bg);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.65);
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-line {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--hot);
+  text-shadow: 0 0 8px var(--glow);
+}
+
+.sub-line {
+  font-size: 10px;
+  color: var(--mid);
+}
+
+.header-center {
+  text-align: center;
+  padding: 0 18px;
+  border-left: 1px solid var(--ghost);
+  border-right: 1px solid var(--ghost);
+}
+
+.scenario-label {
+  font-size: 9px;
+  color: var(--mid);
+  letter-spacing: 0.14em;
+}
+
+.scenario-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--hot);
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 10px var(--glow);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.defcon-box {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 3px 10px;
+  border: 1px solid var(--mid);
+  background: var(--bg);
+}
+
+.defcon-box.critical {
+  border-color: var(--hot);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .defcon-box.critical {
+    animation: defcon-breathe 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes defcon-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.68; }
+}
+
+.defcon-label {
+  font-size: 10px;
+  color: var(--mid);
+}
+
+.defcon-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--hot);
+  text-shadow: 0 0 9px var(--glow-strong);
+  line-height: 1;
+}
+
+.meta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10px;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--mid);
+}
+
+.meta-row strong {
+  color: var(--primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.crt-key-btn {
+  appearance: none;
+  background: transparent;
+  color: var(--mid);
+  border: 1px solid var(--dim);
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  padding: 5px 9px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.crt-key-btn:hover,
+.crt-key-btn:focus-visible {
+  color: var(--hot);
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 8px var(--glow);
+}
+
+/* Main Tactical Canvas Stage */
+.display-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 1px solid var(--dim);
+  background: var(--bg);
+  overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 480px;
+}
+
+.tactical-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.paused-banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  border: 1px solid var(--primary);
+  background: var(--bg);
+  color: var(--hot);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  box-shadow: 0 0 12px var(--glow);
+  pointer-events: none;
+}
+
+.paused-banner[hidden] {
+  display: none;
+}
+
+/* Footer Tactical Telemetry */
+.hud-footer {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 300px;
+  gap: 8px;
+  min-height: 100px;
+}
+
+.force-panel,
+.log-panel {
+  border: 1px solid var(--dim);
+  background: var(--panel-bg);
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--hot);
+  border-bottom: 1px solid var(--ghost);
+  padding-bottom: 4px;
+  letter-spacing: 0.1em;
+}
+
+.phase-tag {
+  font-size: 9px;
+  color: var(--mid);
+  font-weight: 600;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 14px;
+}
+
+.metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--mid);
+  white-space: nowrap;
+}
+
+.metric strong {
+  color: var(--primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.log-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--primary);
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+}
+
+.log-line {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.log-msg {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.log-line:last-child {
+  color: var(--hot);
+  text-shadow: 0 0 6px var(--glow);
+}
+
+.log-time {
+  color: var(--mid);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Authentic 1983 CRT Glass Overlays */
+.crt-scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.24) 3px,
+    rgba(0, 0, 0, 0.24) 4px
+  );
+  opacity: 0.55;
+}
+
+html[data-scanlines="off"] .crt-scanlines {
+  opacity: 0;
+}
+
+.crt-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 62%,
+    rgba(0, 0, 0, 0.42) 100%
+  );
+}
+
+@media (max-width: 1000px) {
+  .hud-footer {
+    grid-template-columns: 260px minmax(0, 1fr) 260px;
+  }
+  .scenario-title {
+    font-size: 13px;
+  }
+}

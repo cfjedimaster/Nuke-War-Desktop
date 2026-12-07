@@ -1,0 +1,12 @@
+{
+  "$schema": "https://tinyjs.app/schema/tinyjs.schema.json",
+  "name": "wargames",
+  "title": "WOPR — GLOBAL THERMONUCLEAR WAR",
+  "size": "1200x760",
+  "id": "com.wopr.wargames",
+  "version": "1.0.0",
+  "minTinyjsVersion": "0.65.0",
+  "windowPlacement": true,
+  "contextMenu": false,
+  "attribution": "NORAD // CHEYENNE MOUNTAIN STRATEGIC SIMULATION"
+}

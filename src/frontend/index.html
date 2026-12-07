@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="norad" data-scanlines="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WOPR — GLOBAL THERMONUCLEAR WAR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt-shell">
+    <header class="hud-header" aria-label="Strategic Command Status">
+      <div class="header-block header-left">
+        <div class="brand-line">NORAD // CHEYENNE MOUNTAIN</div>
+        <div class="sub-line">WOPR STRATEGIC SIMULATION</div>
+      </div>
+
+      <div class="header-block header-center">
+        <div class="scenario-label">ACTIVE SCENARIO</div>
+        <div class="scenario-title" data-el="scenario-name">INITIALIZING...</div>
+      </div>
+
+      <div class="header-block header-right">
+        <div class="defcon-box" data-el="defcon-box">
+          <span class="defcon-label">DEFCON</span>
+          <span class="defcon-value" data-el="defcon-val">5</span>
+        </div>
+        <div class="meta-stack">
+          <div class="meta-row"><span>CLOCK</span><strong data-el="sim-clock">T+00:00</strong></div>
+          <div class="meta-row"><span>GAME</span><strong data-el="game-num">#001</strong></div>
+        </div>
+        <button type="button" class="crt-key-btn" data-el="pause-btn" title="Pause or resume simulation (Space)">PAUSE</button>
+      </div>
+    </header>
+
+    <main class="display-stage" data-el="display-stage">
+      <canvas class="tactical-canvas" data-el="tactical-canvas" aria-label="Global Thermonuclear War strategic trajectory display"></canvas>
+      <div class="paused-banner" data-el="paused-banner" hidden>SIMULATION PAUSED — PRESS SPACE TO RESUME</div>
+    </main>
+
+    <footer class="hud-footer" aria-label="Force Telemetry and Teletype Log">
+      <section class="force-panel" aria-label="United States and NATO Telemetry">
+        <div class="panel-title">UNITED STATES // NATO</div>
+        <div class="metrics-grid">
+          <div class="metric"><span>LAUNCHED</span><strong data-el="us-launched">00</strong></div>
+          <div class="metric"><span>AIRBORNE</span><strong data-el="us-active">00</strong></div>
+          <div class="metric"><span>IMPACTS</span><strong data-el="us-hits">00</strong></div>
+          <div class="metric"><span>YIELD</span><strong data-el="us-mt">0 MT</strong></div>
+          <div class="metric"><span>CASUALTY</span><strong data-el="us-cas">0.0M</strong></div>
+          <div class="metric"><span>SILOS</span><strong data-el="us-silos">14/14</strong></div>
+        </div>
+      </section>
+
+      <section class="log-panel" aria-label="WOPR Teletype Event Log">
+        <div class="panel-title">
+          <span>WOPR TELETYPE LOG</span>
+          <span class="phase-tag" data-el="phase-tag">BOOT</span>
+        </div>
+        <div class="log-feed" data-el="log-feed"></div>
+      </section>
+
+      <section class="force-panel" aria-label="USSR and Warsaw Pact Telemetry">
+        <div class="panel-title">USSR // WARSAW PACT</div>
+        <div class="metrics-grid">
+          <div class="metric"><span>LAUNCHED</span><strong data-el="ussr-launched">00</strong></div>
+          <div class="metric"><span>AIRBORNE</span><strong data-el="ussr-active">00</strong></div>
+          <div class="metric"><span>IMPACTS</span><strong data-el="ussr-hits">00</strong></div>
+          <div class="metric"><span>YIELD</span><strong data-el="ussr-mt">0 MT</strong></div>
+          <div class="metric"><span>CASUALTY</span><strong data-el="ussr-cas">0.0M</strong></div>
+          <div class="metric"><span>SILOS</span><strong data-el="ussr-silos">14/14</strong></div>
+        </div>
+      </section>
+    </footer>
+
+    <div class="crt-scanlines" aria-hidden="true"></div>
+    <div class="crt-vignette" aria-hidden="true"></div>
+  </div>
+
+  <script defer src="map-geometry.js"></script>
+  <script defer src="world-data.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="simulation.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
